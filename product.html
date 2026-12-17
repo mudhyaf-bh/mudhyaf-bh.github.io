@@ -137,7 +137,8 @@
       ${tin ? `<div class="sb-tin"><div data-tin="${tin.tin}" ${tin.tin === "round" ? `data-h="120" data-auto=".4"` : `data-w="250" data-auto=".3"`}></div></div>` : ""}
     </div>`;
     initTins(obj);
-    ctrl.innerHTML = tin ? `<button data-k="open">افتح الغطاء</button>` : ""; ctrl.style.display = tin ? "" : "none";
+    const canOpen = !!tin;
+    ctrl.innerHTML = canOpen ? `<button data-k="open">افتح الغطاء</button>` : ""; ctrl.style.display = canOpen ? "" : "none";
   }
   if (isBundle) { bundleScene(p.items); $(".v-hint").textContent = "اضغط على أي صنف"; }
 

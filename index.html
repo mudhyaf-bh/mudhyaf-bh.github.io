@@ -409,6 +409,7 @@
   $("#b3d").addEventListener("pointerenter", () => { clearTimeout(timer); t0 = 0; });
   $("#b3d").addEventListener("pointerleave", () => go(cur));
 
+
   $("#openRect").onclick = e => { const el = $("#bannerRect"); el.classList.toggle("explode"); e.target.textContent = el.classList.contains("explode") ? "سكّر الغطاء" : "افتح الغطاء"; };
 
   /* seal stamp + typed line */

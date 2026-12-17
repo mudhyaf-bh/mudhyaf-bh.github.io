@@ -18,7 +18,7 @@ const PRODUCTS = [
     line: "حيّاك.. وبيّاك", desc: "تمر في علبة معدن مدوّرة للقعدة، عليها «حيّاك.. وبيّاك». " + TIN_PACK,
     keep: "مكان بارد وجاف، وسكّر العلبة بعد الفتح.", price: 3.25, thumb: IMG + "photos/tin-round.jpg", photo: IMG + "photos/tin-round.jpg", tin: "round", fill: "dates" },
   { id: "saffron-cookies", name: "علبة كوكيز الزعفران", short: "للهدية", cat: "tin", kind: "علبة معدن", band: "قهوة بالجرين", hex: "#4A2C1D",
-    line: "حيّاك.. وبيّاك", desc: "كوكيز بالزعفران في علبة معدن مستطيلة، تصلح للهدية. " + TIN_PACK,
+    line: "حيّاك.. وبيّاك", desc: "كوكيز بالزعفران في علبة معدن مربّعة، تصلح للهدية. " + TIN_PACK,
     keep: "مكان بارد وجاف، وسكّر العلبة بعد الفتح.", price: 3.5, thumb: IMG + "photos/tin-cookies.jpg", photo: IMG + "photos/tin-cookies.jpg", tin: "rect", fill: "cookies" },
   { id: "coffee", name: "قهوة", short: "مطحونة", cat: "pouch", kind: "كيس", band: "قهوة", hex: "#4A2C1D",
     line: "قهوته تسبق السؤال", desc: "قهوة مطحونة لقهوة الاستقبال: أول القعدة، والقهوة تنصبّ قبل الكلام.",
@@ -339,19 +339,20 @@ function buildRoundTin(el, { h = 200, n = 0, rot = -84, auto = .25, drag = true 
 }
 /* Rectangular tin: band front/back, coffee sides with the dates + dallah icons, lid with window */
 function buildRectTin(el, { w = 340, rot = -24, auto = .2, drag = true } = {}) {
-  const H = Math.round(w * .37), D = Math.round(w / 1.357), e = 4, rimH = Math.round(H * .26), wallH = H * .12;
+  const H = Math.round(w * .32), D = Math.round(w * .8), e = 4, rimH = Math.round(H * .28), wallH = H * .12;
   const side = icon => `background:url(${IMG}icons/${icon}-cream.png) center/auto 46% no-repeat,#4A2C1D url(${IMG}ground-coffee-grain.jpg) center/cover;`;
-  const cream = `background:#F6EDE0;box-shadow:inset 0 -2px 0 rgba(74,44,29,.18);`;
+  const cream = `background:#e4d6c4;box-shadow:inset 0 -2px 0 rgba(176,140,60,.6);`;
+  const skirt = img => `background:url(${IMG}tin/${img}) center top/100% ${H}px no-repeat;`;
   const cw = w * .38, ch = H * .78;
   el.classList.add("stage3d");
   el.style.width = w + "px"; el.style.height = (H + D * 1.0) + "px";
   el.innerHTML = `
     <div class="ground-shadow" style="bottom:${D * .02}px;height:${D * .2}px;width:95%"></div>
     <div class="tilt3d" style="--tx:-22deg"><div class="spin" style="width:${w}px;height:${H}px">
-      ${face(`width:${w}px;height:${H}px;left:0;top:0;background:url(${IMG}tin/rect-front.jpg) center/100% 100%;transform:translateZ(${D / 2}px)`, 0)}
-      ${face(`width:${w}px;height:${H}px;left:0;top:0;background:url(${IMG}tin/rect-front.jpg) center/100% 100%;transform:rotateY(180deg) translateZ(${D / 2}px)`, 180)}
-      ${face(`width:${D}px;height:${H}px;left:${(w - D) / 2}px;top:0;${side("dallah")}transform:rotateY(90deg) translateZ(${w / 2}px)`, 90)}
-      ${face(`width:${D}px;height:${H}px;left:${(w - D) / 2}px;top:0;${side("dates")}transform:rotateY(-90deg) translateZ(${w / 2}px)`, 270)}
+      ${face(`width:${w}px;height:${H}px;left:0;top:0;background:url(${IMG}tin/ck3-front.jpg) center/100% 100%;transform:translateZ(${D / 2}px)`, 0)}
+      ${face(`width:${w}px;height:${H}px;left:0;top:0;background:url(${IMG}tin/ck3-back.jpg) center/100% 100%;transform:rotateY(180deg) translateZ(${D / 2}px)`, 180)}
+      ${face(`width:${D}px;height:${H}px;left:${(w - D) / 2}px;top:0;background:url(${IMG}tin/ck3-side-a.jpg) center/100% 100%;transform:rotateY(90deg) translateZ(${w / 2}px)`, 90)}
+      ${face(`width:${D}px;height:${H}px;left:${(w - D) / 2}px;top:0;background:url(${IMG}tin/ck3-side-b.jpg) center/100% 100%;transform:rotateY(-90deg) translateZ(${w / 2}px)`, 270)}
       <div class="tin-inside">
         <div class="face inner" style="width:${w}px;height:${wallH}px;left:0;top:0;transform:translateZ(${D / 2 - 1}px) rotateY(180deg)"></div>
         <div class="face inner" style="width:${w}px;height:${wallH}px;left:0;top:0;transform:rotateY(180deg) translateZ(${D / 2 - 1}px) rotateY(180deg)"></div>
@@ -362,16 +363,16 @@ function buildRectTin(el, { w = 340, rot = -24, auto = .2, drag = true } = {}) {
       ${tinCard(cw, ch, H * .12, (w - cw) / 2)}
       <div class="base-group"><div class="face" style="width:${w}px;height:${D}px;left:0;top:${(H - D) / 2}px;background:#F6EDE0;transform:rotateX(90deg) translateZ(${-H / 2}px)"><img class="art" src="${IMG}tin/base-rectangular.png" alt=""></div></div>
       <div class="lid-group">
-        ${face(`width:${w + 2 * e}px;height:${rimH}px;left:${-e}px;top:-3px;${cream}transform:translateZ(${D / 2 + e}px)`, 0)}
-        ${face(`width:${w + 2 * e}px;height:${rimH}px;left:${-e}px;top:-3px;${cream}transform:rotateY(180deg) translateZ(${D / 2 + e}px)`, 180)}
-        ${face(`width:${D + 2 * e}px;height:${rimH}px;left:${(w - D) / 2 - e}px;top:-3px;${cream}transform:rotateY(90deg) translateZ(${w / 2 + e}px)`, 90)}
-        ${face(`width:${D + 2 * e}px;height:${rimH}px;left:${(w - D) / 2 - e}px;top:-3px;${cream}transform:rotateY(-90deg) translateZ(${w / 2 + e}px)`, 270)}
-        <div class="face" style="width:${w + 2 * e}px;height:${D + 2 * e}px;left:${-e}px;top:${(H - D) / 2 - e}px;background:#F6EDE0;transform:rotateX(90deg) translateZ(${H / 2 + 3}px)">
-          <img class="art" src="${IMG}tin/rect-lid.jpg" alt="" style="width:100%;height:100%;object-fit:fill">
+        ${face(`width:${w + 2 * e}px;height:${rimH}px;left:${-e}px;top:-3px;${skirt("ck3-front.jpg")}transform:translateZ(${D / 2 + e}px)`, 0)}
+        ${face(`width:${w + 2 * e}px;height:${rimH}px;left:${-e}px;top:-3px;${skirt("ck3-back.jpg")}transform:rotateY(180deg) translateZ(${D / 2 + e}px)`, 180)}
+        ${face(`width:${D + 2 * e}px;height:${rimH}px;left:${(w - D) / 2 - e}px;top:-3px;${skirt("ck3-side-a.jpg")}transform:rotateY(90deg) translateZ(${w / 2 + e}px)`, 90)}
+        ${face(`width:${D + 2 * e}px;height:${rimH}px;left:${(w - D) / 2 - e}px;top:-3px;${skirt("ck3-side-b.jpg")}transform:rotateY(-90deg) translateZ(${w / 2 + e}px)`, 270)}
+        <div class="face" style="width:${w + 2 * e}px;height:${D + 2 * e}px;left:${-e}px;top:${(H - D) / 2 - e}px;background:#f1eadf;transform:rotateX(90deg) translateZ(${H / 2 + 3}px)">
+          <img class="art" src="${IMG}tin/ck3-lid.jpg" alt="" style="width:100%;height:100%;object-fit:fill">
         </div>
       </div>
     </div></div>`;
-  $$(".contents", el).forEach(x => x.style.backgroundImage = `url(${IMG}tin/cookies-fill.jpg)`);
+  $$(".lid-window, .contents", el).forEach(x => x.style.backgroundImage = `url(${IMG}tin/cookies-fill.jpg)`);
   el.style.setProperty("--lift", -H * 1.55 + "px"); el.style.setProperty("--drop", H * .8 + "px"); el.style.setProperty("--rise", -H * .7 + "px");
   el._dims = { h: H };
   return new Spinner(el, $(".spin", el), { rot, auto, drag });
