@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتج | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .crumbs { padding: 26px 0 10px; font-size: 14px; font-weight: 700; color: var(--oak); }
+  .crumbs a:hover { color: var(--coffee); text-decoration: underline; }
+  .pd { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; padding-bottom: 90px; }
+  .viewer { position: sticky; top: calc(var(--header) + 20px); height: 620px; border-radius: 34px; border: 2px solid var(--coffee); box-shadow: 0 10px 0 var(--coffee); overflow: hidden; display: grid; place-items: center; }
+  .viewer .bg-word { position: absolute; font-size: 260px; font-weight: 900; opacity: .06; color: var(--coffee); white-space: nowrap; pointer-events: none; line-height: 1; top: 50%; left: 50%; transform: translate(-50%, -60%); }
+  .viewer .frond-deco { width: 420px; opacity: .25; bottom: -60px; left: -80px; --rot: 10deg; }
+  .viewer .obj { position: relative; z-index: 2; animation: drip 1s var(--spring) both .3s; }
+  .vctrl { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 8px; background: rgba(251,247,240,.9); padding: 6px; border-radius: 16px; border: 2px solid var(--coffee); }
+  .vctrl button { padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 14px; color: var(--coffee); transition: background .2s, color .2s; }
+  .vctrl button:hover { background: var(--kraft); }
+  .vctrl button.on { background: var(--coffee); color: var(--cream); }
+  .v-hint { position: absolute; top: 20px; right: 22px; z-index: 5; font-size: 13px; font-weight: 800; background: var(--paper); border: 1.5px solid var(--line); padding: 4px 12px; border-radius: 99px; }
+  .v-badge { position: absolute; top: 18px; left: 18px; z-index: 5; width: 92px; animation: spinSlow 30s linear infinite; }
+  .info .eyebrow { margin-bottom: 6px; }
+  .info h1 { font-size: clamp(40px, 4.6vw, 64px); margin-bottom: 2px; }
+  .info .short { font-size: 20px; font-weight: 800; color: var(--oak); }
+  .info .voice { font-size: 36px; color: var(--coffee); margin: 18px 0 6px; display: block; }
+  .info .voice::before, .info .voice::after { color: var(--saffron); }
+  .info .price { font-size: 38px; margin: 14px 0 6px; }
+  .info .desc { font-size: 19px; margin-bottom: 22px; }
+  .bandrow { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .bandrow .chip { display: flex; gap: 8px; align-items: center; padding: 6px 14px 6px 8px; border: 2px solid var(--line); border-radius: 99px; font-weight: 800; font-size: 14px; }
+  .bandrow .chip i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--coffee); }
+  .buy { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 20px; border-radius: 22px; background: var(--cream); border: 2px solid var(--line); margin-bottom: 20px; }
+  .buy .btn { flex: 1; }
+  .acc { border-top: 2px solid var(--coffee); }
+  .acc details { border-bottom: 1px solid var(--line); }
+  .acc summary { list-style: none; cursor: pointer; padding: 16px 4px; font-weight: 900; color: var(--coffee); display: flex; justify-content: space-between; align-items: center; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after { content: "+"; font-size: 24px; transition: transform .3s var(--ease); }
+  .acc details[open] summary::after { transform: rotate(45deg); }
+  .acc .body { padding: 0 4px 18px; }
+  .acc .todo { display: inline-block; background: rgba(217,146,46,.18); border: 1.5px dashed var(--saffron); border-radius: 8px; padding: 1px 10px; font-weight: 800; font-size: 14px; }
+  .bundle-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
+  .bundle-items a { background: var(--cream); border: 2px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; font-size: 13px; font-weight: 800; transition: transform .3s var(--spring), border-color .2s; }
+  .bundle-items a:hover { transform: translateY(-6px); border-color: var(--coffee); }
+  .bundle-items img { height: 70px; margin: 0 auto 6px; object-fit: contain; }
+  .scene-bundle { position: relative; width: 520px; height: 440px; }
+  .scene-bundle .sb { position: absolute; transition: transform .5s var(--spring); cursor: pointer; }
+  .scene-bundle .sb img { height: 190px; filter: drop-shadow(0 14px 12px rgba(42,23,14,.3)); }
+  .scene-bundle .sb:hover { transform: translateY(-14px) scale(1.05); z-index: 9; }
+  .scene-bundle .sb-tin { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 5; }
+  .related { padding: 90px 0; }
+  .viewer .vphoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 64%; z-index: 3; transition: opacity .45s var(--ease); }
+  .viewer.model .vphoto { opacity: 0; pointer-events: none; }
+  .viewer:not(.model) .v-hint { display: none; }
+  .info .price .sugg { font-size: 13px; }
+  .info .soon-note { display: inline-block; margin: 6px 0 14px; background: var(--saffron); color: var(--coffee); font-weight: 900; font-size: 14px; padding: 4px 14px; border-radius: 99px; }
+  .picker { border: 2px solid var(--coffee); border-radius: 22px; background: var(--paper); padding: 16px 18px; margin-bottom: 20px; }
+  .pk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .pk-head b { font-size: 19px; color: var(--coffee); }
+  .pk-count { font-weight: 900; padding: 3px 12px; border-radius: 99px; background: var(--cream); border: 2px solid var(--line); transition: background .3s, border-color .3s; }
+  .pk-count.full { background: var(--saffron); border-color: var(--coffee); }
+  .pk-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .pk-row img { width: 52px; height: 52px; object-fit: cover; border-radius: 12px; background: var(--cream); }
+  .pk-row b { display: block; color: var(--coffee); }
+  .pk-row small { font-weight: 700; color: var(--oak); }
+  .pk-row.off { opacity: .5; }
+  .pk-row .qty button { width: 34px; height: 34px; font-size: 18px; }
+  .pk-row .qty button:disabled { opacity: .3; cursor: default; }
+  .pk-row .qty span { min-width: 30px; }
+  .pk-tag { font-size: 12px; font-weight: 900; background: var(--saffron); color: var(--coffee); padding: 3px 10px; border-radius: 99px; }
+  .pk-sum { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 2px dashed rgba(74,44,29,.3); margin-top: 6px; padding-top: 10px; font-weight: 800; }
+  .pk-sum s { opacity: .55; margin-inline-start: 6px; }
+
+  @media (max-width: 960px) { .pd { grid-template-columns: 1fr; } .viewer { position: relative; top: 0; height: 520px; } .scene-bundle { transform: scale(.7); } }
+</style>
+</head>
+<body data-page="shop">
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> ← <a href="shop.html">المتجر</a> ← <span id="crumb"></span></div>
+    <div class="pd" data-product-root>
+      <div class="viewer ground-cream" id="viewer">
+        <span class="bg-word" id="bgWord"></span>
+        <img class="frond-deco" src="assets/img/frond-kraft.png" alt="">
+        <img class="v-badge" src="assets/img/seal-ink-coffee.png" alt="">
+        <span class="v-hint">⟷ اسحب ولفّ</span>
+        <div class="obj" id="obj"></div>
+        <div class="vctrl" id="vctrl"></div>
+      </div>
+      <div class="info" id="info"></div>
+    </div>
+  </div>
+  <section class="related ground-cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">يكمّل القعدة</div><h2>وش <span class="hl">ناقص</span> الصينية؟</h2></div>
+        <a class="btn btn-ghost" href="shop.html">كل المتجر</a>
+      </div>
+      <div class="grid-products" id="related"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get("p") || "coffee";
+  const p = byId(id) || byId("coffee");
+  const isBundle = p.cat === "bundle";
+  document.title = p.name + " | مِضياف";
+  $("#crumb").textContent = p.name;
+  $("#bgWord").textContent = p.name.split(" ").pop();
+  if (p.cat === "pouch") $("#viewer").className = "viewer ground-cream";
+  if (p.cat === "tin") $("#viewer").className = "viewer ground-coffee";
+  if (p.cat === "tin") { $("#bgWord").style.color = "var(--cream)"; $(".v-badge").src = "assets/img/seal-ink-cream.png"; $(".frond-deco").src = "assets/img/frond-cream-1.png"; $(".frond-deco").style.opacity = .12; }
+  if (isBundle) $("#viewer").className = "viewer ground-saffron model";
+
+  /* ---- viewer: the approved photo first, the 3D model one tap away ---- */
+  const viewer = $("#viewer"), obj = $("#obj"), ctrl = $("#vctrl");
+  let sp;
+  function ctrls(list) { ctrl.innerHTML = list.map(([t, k], i) => `<button data-k="${k}" class="${i === 0 ? "on" : ""}">${t}</button>`).join(""); }
+  const hasModel = p.cat === "pouch" ? !!p.img : !!p.tin;
+  if (p.photo) viewer.insertAdjacentHTML("beforeend", `<img class="vphoto" src="${p.photo}" alt="${p.name}">`);
+  else if (!isBundle) viewer.classList.add("model");
+  if (!isBundle && hasModel) {
+    if (p.cat === "pouch") sp = buildPouch(obj, p, { w: 300, auto: .3 });
+    else sp = p.tin === "round" ? buildRoundTin(obj, { h: 210, auto: .3 }) : buildRectTin(obj, { w: 420, auto: .3 });
+    const list = p.cat === "pouch" ? [["لفّ", "auto"], ["الوجه", "front"], ["الظهر", "back"]] : [["لفّ", "auto"], ["الختم", "front"], ["الظهر", "back"], ["افتح الغطاء", "open"]];
+    ctrls(p.photo ? [["الصورة", "photo"], ...list] : list);
+  } else if (!isBundle) ctrl.style.display = "none";
+
+  function bundleScene(ids) {
+    const its = ids.map(byId), pouches = its.filter(x => x.cat === "pouch").slice(0, 4), tin = its.find(x => x.cat === "tin");
+    const n = pouches.length, step = n > 2 ? 122 : 150, start = Math.round((520 - ((n - 1) * step + 135)) / 2);
+    obj.innerHTML = `<div class="scene-bundle">
+      ${pouches.map((x, i) => `<a class="sb" href="product.html?p=${x.id}" style="right:${start + i * step}px;bottom:${i % 2 ? 140 : 120}px;rotate:${n > 1 ? 8 - i * 16 / (n - 1) : 0}deg"><img src="${x.img || x.photo}" alt="${x.name}"></a>`).join("")}
+      ${tin ? `<div class="sb-tin"><div data-tin="${tin.tin}" ${tin.tin === "round" ? `data-h="120" data-auto=".4"` : `data-w="250" data-auto=".3"`}></div></div>` : ""}
+    </div>`;
+    initTins(obj);
+    ctrl.innerHTML = tin ? `<button data-k="open">افتح الغطاء</button>` : ""; ctrl.style.display = tin ? "" : "none";
+  }
+  if (isBundle) { bundleScene(p.items); $(".v-hint").textContent = "اضغط على أي صنف"; }
+
+  const baseRot = p.tin === "round" ? -84 : 0;
+  ctrl.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "photo") { viewer.classList.remove("model"); $$("button:not([data-k=open])", ctrl).forEach(x => x.classList.toggle("on", x === b)); return; }
+    viewer.classList.add("model");
+    if (k === "open") {
+      obj.classList.toggle("explode");
+      b.classList.toggle("on"); b.textContent = obj.classList.contains("explode") ? "سكّر الغطاء" : "افتح الغطاء";
+      return;
+    }
+    if (!sp) return;
+    $$("button:not([data-k=open])", ctrl).forEach(x => x.classList.toggle("on", x === b));
+    if (k === "auto") { sp.auto = .3; sp.target = null; return; }
+    sp.auto = 0;
+    const turns = Math.round(sp.rot / 360) * 360;
+    sp.to(turns + baseRot + (k === "back" ? 180 : 0));
+  };
+
+  /* ---- info ---- */
+  const bandTxt = p.band === PENDING ? "الحزام: " + PENDING : "الحزام: " + p.band + (p.cat !== "bundle" ? " · " + p.hex : "");
+  const packTxt = p.cat === "pouch" ? POUCH_PACK + " والشعار و«بنَفَس أبو حمزة» على الوجه، وختم أبو حمزة على حزام بلون الصنف."
+    : p.cat === "tin" ? "حزام قهوة بالجرين: الختم في الوسط، والشعار بالكريمي، و«حيّاك.. وبيّاك» بالرقعة، وعلى الجنبين أيقونتا التمر والدلّة. " + TIN_PACK
+    : "كل صنف بتغليفه: الأكياس ورقية (كرافت) تتسكّر بعد الفتح وفيها نافذة شفافة، والعلب معدن بنافذة شفافة في الغطاء.";
+  const pool = PRODUCTS.filter(x => x.cat !== "bundle");
+  const buyBtns = p.soon
+    ? `<button class="btn btn-block" disabled>قريباً</button>`
+    : `<div class="qty"><button id="minus" aria-label="أقل">−</button><span id="qv">1</span><button id="plus" aria-label="أكثر">+</button></div>
+       <button class="btn" data-add="${p.id}" id="addBtn">أضف للقعدة</button>
+       <button class="btn btn-saffron btn-block" data-order="${p.id}" id="orderBtn">اطلب الحين <span class="arrow">←</span></button>`;
+  $("#info").innerHTML = `
+    <div class="eyebrow" data-reveal>${p.kind}${p.flag ? " · " + p.flag : ""}</div>
+    <h1 data-reveal style="--d:.05s">${p.name}</h1>
+    <div class="short" data-reveal style="--d:.1s">${p.short}</div>
+    ${p.line ? `<span class="voice" data-reveal style="--d:.15s">«${p.line}»</span>` : ""}
+    ${p.soon ? `<div class="soon-note" data-reveal>قريباً · تفاصيله ${PENDING}</div>` : ""}
+    <div class="price" data-reveal style="--d:.2s" id="pPrice">${priceHTML(p).replace(/^<div class="price">|<\/div>$/g, "")}</div>
+    <p class="desc" data-reveal style="--d:.25s">${p.desc}</p>
+    ${isBundle ? `<div class="picker" id="picker">
+      <div class="pk-head"><b>اختار ${arNum(p.pick)} أصناف</b><span class="pk-count" id="pkCount"></span></div>
+      ${pool.map(x => `<div class="pk-row${x.soon ? " off" : ""}" data-id="${x.id}">
+        <img src="${x.photo || x.thumb}" alt="">
+        <div><b>${x.name}</b><small>${x.short} · ${fmtTxt(x.price)}</small></div>
+        ${x.soon ? `<span class="pk-tag">قريباً</span>` : `<div class="qty"><button data-d="-1" aria-label="أقل">−</button><span>0</span><button data-d="1" aria-label="أكثر">+</button></div>`}
+      </div>`).join("")}
+      <div class="pk-sum"><span id="pkSum"></span><span id="pkNote"></span></div>
+    </div>` : ""}
+    <div class="bandrow" data-reveal style="--d:.3s">
+      <span class="chip"><i style="background:${p.hex}"></i>${bandTxt}</span>
+      <span class="chip">بنَفَس أبو حمزة</span>
+      <span class="chip">صنع في البحرين</span>
+    </div>
+    <div class="buy" data-reveal style="--d:.35s">${buyBtns}</div>
+    <div class="acc" data-reveal style="--d:.4s">
+      <details open><summary>الحفظ</summary><div class="body">${p.keep}</div></details>
+      <details><summary>الوزن الصافي</summary><div class="body"><span class="todo">يعبّيها الفريق</span></div></details>
+      ${p.soon ? `<details><summary>لون الحزام وجملة أبو حمزة</summary><div class="body"><span class="todo">${PENDING}</span></div></details>` : ""}
+      <details><summary>المكونات ومسببات الحساسية</summary><div class="body">
+        <p>المكونات: <span class="todo">يعبّيها الفريق</span>${p.id === "tin-round" ? ` · نوع التمر: <span class="todo">ينتظر قرار الفريق</span>` : ""}</p>
+        <p dir="ltr" style="text-align:left">Ingredients: <span class="todo">to be filled</span> · Allergens: <span class="todo">to be filled</span></p></div></details>
+      <details><summary>عن التغليف</summary><div class="body">${packTxt}
+        <br><a href="packaging.html" style="color:var(--oak);font-weight:800;text-decoration:underline">شوف صفحة التغليف ←</a></div></details>
+    </div>`;
+  let q = 1;
+  const upd = () => { $("#qv").textContent = q; $("#addBtn").dataset.qty = q; $("#orderBtn").dataset.qty = q; };
+  if (!p.soon) { $("#plus").onclick = () => { q++; upd(); }; $("#minus").onclick = () => { q = Math.max(1, q - 1); upd(); }; }
+
+  /* ---- bundle picker: the buttons wake up only when the count is complete ---- */
+  if (isBundle) {
+    const sel = {};
+    const picked = () => Object.entries(sel).flatMap(([k, n]) => Array(n).fill(k));
+    function refresh() {
+      const ids = picked(), n = ids.length, full = n === p.pick;
+      $("#pkCount").textContent = `${arNum(n)} / ${arNum(p.pick)}`; $("#pkCount").classList.toggle("full", full);
+      $$("#picker .pk-row").forEach(r => {
+        const k = r.dataset.id, s = $(".qty span", r); if (!s) return;
+        s.textContent = sel[k] || 0;
+        $("[data-d='-1']", r).disabled = !sel[k]; $("[data-d='1']", r).disabled = full;
+      });
+      const sum = r3(ids.reduce((a, k) => a + byId(k).price, 0)), net = r3(sum - p.save);
+      $("#pkSum").innerHTML = n ? `المجموع بعد التوفير: ${fmtTxt(net)}<s>${fmtTxt(sum)}</s>` : `توفّر ${fmtTxt(p.save)} على أصنافك (مقترح)`;
+      $("#pkNote").textContent = full ? "جاهزة.. حيّاك" : `باقي ${arNum(p.pick - n)}`;
+      $("#pPrice").innerHTML = full ? `${fmt(net)}<s class="was">${sum.toFixed(3)}</s><em class="sugg">وفّر ${p.save.toFixed(3)} · سعر مقترح</em>` : priceHTML(p).replace(/^<div class="price">|<\/div>$/g, "");
+      const key = full ? bundleKey(p.id, ids) : "";
+      [$("#addBtn"), $("#orderBtn")].forEach(b => { b.disabled = !full; if (full) { b.dataset.add !== undefined && (b.dataset.add = key); } });
+      $("#addBtn").dataset.add = key || p.id; $("#orderBtn").dataset.order = key || p.id;
+      bundleScene(ids.length ? [...new Set(ids)] : p.items);
+    }
+    $("#picker").addEventListener("click", e => {
+      const b = e.target.closest("[data-d]"); if (!b || b.disabled) return;
+      const k = b.closest(".pk-row").dataset.id, d = +b.dataset.d;
+      const n = picked().length;
+      if (d > 0 && n >= p.pick) return;
+      sel[k] = Math.max(0, (sel[k] || 0) + d); if (!sel[k]) delete sel[k];
+      refresh();
+    });
+    refresh();
+  }
+
+  /* ---- related ---- */
+  $("#related").innerHTML = PRODUCTS.filter(x => x.id !== p.id && x.cat !== "bundle" && !x.soon).slice(0, 4).map(renderCard).join("");
+</script>
+</body>
+</html>

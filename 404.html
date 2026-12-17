@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الباب هذا ما ينطرق | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .nf { min-height: calc(100vh - var(--header)); display: grid; place-items: center; text-align: center; padding: 60px 0; position: relative; overflow: hidden; }
+  .nf .door { width: 220px; height: 320px; margin: 0 auto 30px; perspective: 900px; position: relative; }
+  .nf .door .frame { position: absolute; inset: 0; border: 10px solid var(--cream); border-bottom: 0; border-radius: 110px 110px 0 0; }
+  .nf .door .leaf { position: absolute; inset: 10px 10px 0; border-radius: 100px 100px 0 0; background: var(--saffron); transform-origin: right center; animation: knock 3.2s ease-in-out infinite; display: grid; place-items: center; }
+  .nf .door .leaf img { width: 90px; }
+  .nf .door .leaf::after { content: ""; position: absolute; left: 22px; top: 55%; width: 14px; height: 14px; border-radius: 50%; background: var(--coffee); }
+  @keyframes knock { 0%, 60%, 100% { transform: rotateY(0) } 8% { transform: rotateY(-6deg) } 14% { transform: rotateY(0) } 20% { transform: rotateY(-6deg) } 26% { transform: rotateY(0) } }
+  .nf h1 { margin-bottom: 10px; }
+  .nf .big { font-size: 160px; font-weight: 900; opacity: .08; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1; pointer-events: none; }
+</style>
+</head>
+<body data-page="">
+<main>
+  <section class="nf ground-coffee on-dark">
+    <span class="big">٤٠٤</span>
+    <div>
+      <div class="door"><div class="frame"></div><div class="leaf"><img src="assets/img/icons/door-coffee.png" alt=""></div></div>
+      <h1>الباب هذا <span class="hl">ما ينطرق</span></h1>
+      <p style="font-size:19px;margin-bottom:28px;opacity:.85">بس الباب الثاني مفتوح، والدلّة على النار.</p>
+      <a class="btn btn-saffron" href="index.html">ارجع للرئيسية <span class="arrow">←</span></a>
+    </div>
+  </section>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

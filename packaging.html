@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التغليف | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* hero */
+  .pk-hero { padding: 80px 0 60px; text-align: center; position: relative; overflow: hidden; }
+  .pk-hero h1 { margin: 6px 0 12px; }
+  .pk-hero p { max-width: 640px; margin: 0 auto 40px; font-size: 19px; opacity: .9; }
+  .pk-hero .stage-img { perspective: 1400px; max-width: 1100px; margin: 0 auto; }
+  .pk-hero .stage-img img { border-radius: 30px; border: 2px solid var(--cream); transform: rotateX(var(--rx, 14deg)) rotateY(var(--ry, 0deg)); transition: transform .4s var(--ease); box-shadow: 0 50px 80px -30px rgba(0,0,0,.7); }
+  .pk-hero .frond-deco { width: 520px; opacity: .1; top: 20px; right: -140px; --rot: -30deg; }
+  .chips { display: flex; justify-content: center; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+  .chips a { padding: 8px 18px; border-radius: 99px; border: 2px solid rgba(245,237,224,.4); font-weight: 800; font-size: 15px; transition: background .2s, color .2s; }
+  .chips a:hover { background: var(--saffron); color: var(--coffee); border-color: var(--saffron); }
+
+  /* exploded tin (scroll driven) */
+  .explode-sec { height: 420vh; position: relative; }
+  .explode-sticky { position: sticky; top: var(--header); height: calc(100vh - var(--header)); display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 30px; overflow: hidden; }
+  .explode-sticky .lhs h2 { margin-bottom: 16px; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 14px 58px 14px 10px; border-radius: 16px; opacity: .35; transition: opacity .4s, background .4s, transform .4s var(--ease); margin-bottom: 4px; }
+  .steps li::before { content: counter(s, arabic-indic); position: absolute; right: 12px; top: 14px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--cream); display: grid; place-items: center; font-weight: 900; }
+  .steps li b { display: block; font-size: 19px; }
+  .steps li span { font-size: 15px; opacity: .85; }
+  .steps li.on { opacity: 1; background: rgba(245,237,224,.08); transform: translateX(-8px); }
+  .steps li.on::before { background: var(--saffron); border-color: var(--saffron); color: var(--coffee); }
+  .tin-stage { display: grid; place-items: center; position: relative; height: 100%; }
+  .tin-stage .lid-group, .tin-stage .base-group, .tin-stage .card-group { transition: none !important; }
+  .tin-stage .label { position: absolute; background: var(--cream); color: var(--coffee); font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 99px; opacity: 0; transform: scale(.8); transition: all .5s var(--spring); white-space: nowrap; z-index: 5; }
+  .tin-stage .label.on { opacity: 1; transform: none; }
+  .tin-stage .label::after { content: ""; position: absolute; width: 40px; height: 2px; background: var(--cream); top: 50%; }
+  .tin-stage .label.r::after { left: -40px; } .tin-stage .label.l::after { right: -40px; }
+  .progress-ring { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 200px; height: 4px; background: rgba(245,237,224,.2); border-radius: 4px; overflow: hidden; }
+  .progress-ring i { display: block; height: 100%; background: var(--saffron); width: 0; }
+
+  /* pouch anatomy */
+  .anat { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .anat-stage { position: relative; display: grid; place-items: center; height: 640px; perspective: 1200px; }
+  .anat-pouch { position: relative; width: 340px; transform-style: preserve-3d; transition: transform .45s var(--ease), rotate .45s var(--ease); }
+  .anat-pouch img { width: 100%; filter: drop-shadow(0 30px 26px rgba(42,23,14,.32)); }
+  .anat-pouch.flip { rotate: y 90deg; }
+  .anat-pop { background: var(--paper); border: 2px solid var(--coffee); border-radius: 24px; padding: 28px; box-shadow: 0 8px 0 var(--coffee); min-height: 210px; }
+  .anat-pop .n { color: var(--saffron); font-weight: 900; font-size: 15px; }
+  .anat-pop h3 { font-size: 28px; margin: 4px 0 8px; }
+  .anat-pop p { font-size: 18px; }
+  .anat-pop.swap { animation: drip .45s var(--spring); }
+  .swatches { display: flex; gap: 12px; margin: 26px 0; flex-wrap: wrap; }
+  .swatches button { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 99px; border: 2px solid var(--line); font-weight: 800; color: var(--coffee); transition: border-color .2s, transform .3s var(--spring); }
+  .swatches button i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--coffee); }
+  .swatches button.on { border-color: var(--coffee); transform: translateY(-3px); background: var(--cream); }
+  .hs-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .hs-list button { padding: 5px 12px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 800; color: var(--coffee); }
+  .hs-list button.on { background: var(--coffee); color: var(--cream); border-color: var(--coffee); }
+
+  /* bands */
+  .bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .band { border-radius: 24px; border: 2px solid var(--coffee); overflow: hidden; background: var(--paper); transition: transform .4s var(--spring), box-shadow .3s; box-shadow: 0 6px 0 var(--coffee); }
+  .band:hover { transform: translateY(-12px) rotate(-1.5deg); box-shadow: 0 16px 0 var(--coffee); }
+  .band .sw { height: 190px; position: relative; display: grid; place-items: center; transition: height .5s var(--ease); }
+  .band:hover .sw { height: 230px; }
+  .band .sw img { height: 150px; transition: transform .5s var(--spring); filter: drop-shadow(0 10px 8px rgba(0,0,0,.25)); }
+  .band:hover .sw img { transform: scale(1.1) rotate(-4deg); }
+  .band .meta { padding: 14px 16px 18px; }
+  .band .meta b { display: block; font-size: 20px; color: var(--coffee); }
+  .band .meta code { font-family: var(--font-main); font-weight: 800; font-size: 14px; color: var(--oak); direction: ltr; display: inline-block; }
+  .band .meta .voice { display: block; font-size: 17px; margin-top: 6px; color: var(--coffee); white-space: normal; }
+
+  /* print artwork */
+  .art { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 18px; }
+  .art figure { position: relative; border-radius: 22px; overflow: hidden; border: 2px solid var(--line); background: var(--cream) url("assets/img/paper-grain.jpg") center/300px; background-blend-mode: multiply; display: grid; place-items: center; cursor: zoom-in; transition: border-color .2s; }
+  .art figure:hover { border-color: var(--coffee); }
+  .art figure img { max-height: 82%; max-width: 86%; object-fit: contain; transition: transform .6s var(--ease); }
+  .art figure:hover img { transform: scale(1.08) rotate(-1deg); }
+  .art figcaption { position: absolute; bottom: 10px; right: 12px; background: var(--coffee); color: var(--cream); font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 99px; }
+  .art .wide { grid-column: span 2; }
+  .art .tall { grid-row: span 2; }
+  .lightbox { position: fixed; inset: 0; z-index: 450; background: rgba(42,23,14,.88); display: grid; place-items: center; padding: 40px; opacity: 0; pointer-events: none; transition: opacity .3s; cursor: zoom-out; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 16px; transform: scale(.9); transition: transform .5s var(--spring); }
+  .lightbox.open img { transform: none; }
+
+  /* lifecycle */
+  .life { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; margin-top: 30px; }
+  .life::before { content: ""; position: absolute; top: 44px; right: 16%; left: 16%; border-top: 3px dashed var(--coffee); }
+  .life .st { text-align: center; padding: 0 20px; position: relative; }
+  .life .st .n { width: 90px; height: 90px; border-radius: 50%; background: var(--saffron); border: 3px solid var(--coffee); display: grid; place-items: center; margin: 0 auto 16px; position: relative; z-index: 1; transition: transform .4s var(--spring); }
+  .life .st .n img { width: 52px; height: 52px; object-fit: contain; }
+  .life .st:hover .n { transform: translateY(-6px); }
+  .life .st h3 small { display: block; font-size: 14px; font-weight: 800; color: var(--oak); margin-bottom: 2px; }
+  .life .st h3 { margin-bottom: 6px; }
+
+  .rect-show { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 960px) {
+    .explode-sticky, .anat, .rect-show { grid-template-columns: 1fr; }
+    .explode-sticky .lhs { display: none; }
+    .bands { grid-template-columns: 1fr 1fr; } .art { grid-template-columns: 1fr 1fr; } .life { grid-template-columns: 1fr; gap: 30px; } .life::before { display: none; }
+  }
+</style>
+</head>
+<body data-page="packaging">
+<main>
+  <!-- HERO -->
+  <section class="pk-hero ground-coffee on-dark" id="pkHero">
+    <img class="frond-deco" src="assets/img/frond-cream-2.png" alt="">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--kraft)" data-reveal>التغليف</div>
+      <h1 data-reveal style="--d:.05s">الكيس والعلبة.. <span class="hl">بنَفَس أبو حمزة</span></h1>
+      <p data-reveal style="--d:.1s">كيس ورقي (كرافت) يتدوّر، ويتسكّر بعد الفتح بدون ما يخرب، وفي أعلاه نافذة شفافة تشوف منها اللي داخل. وعلبة معدن بنافذة شفافة في الغطاء، تبقى في البيت بعد ما يخلص اللي فيها. كل قطعة تحكي بصوت أبو حمزة، وختمه عليها ضمان.</p>
+      <div class="stage-img" data-reveal="zoom" style="--d:.15s"><img id="famImg" src="assets/img/pouches-family-mockup.jpg" alt="عائلة الأكياس"></div>
+      <div class="chips">
+        <a href="#tin">العلبة المدوّرة</a><a href="#pouch">تشريح الكيس</a><a href="#bands">ألوان الأحزمة</a><a href="#rect">علبة كوكيز الزعفران</a><a href="#art">ملفات الطباعة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLODED TIN -->
+  <section class="explode-sec ground-coffee on-dark" id="tin">
+    <div class="explode-sticky wrap">
+      <div class="lhs">
+        <img class="section-icon" src="assets/img/icons/dates-cream.png" alt="">
+        <div class="eyebrow" style="color:var(--kraft)">علبة التمر المدوّرة · انزل وشوفها تنفتح</div>
+        <h2>ثلاث قطع.. <span class="hl">وعلبة وحدة</span></h2>
+        <ol class="steps" id="steps">
+          <li><b>العلبة كاملة</b><span>معدن مدوّر للقعدة، تبقى في البيت بعد ما يخلص اللي فيها.</span></li>
+          <li><b>الحزام: قهوة بالجرين</b><span>الختم في الوسط، والشعار بالكريمي، و«حيّاك.. وبيّاك» بالرقعة.</span></li>
+          <li><b>على الجنبين</b><span>أيقونتا التمر والدلّة، و«صنع في البحرين».</span></li>
+          <li><b>الغطاء الكريمي</b><span>بنافذة شفافة على التمر يحيطها الحبل المجدول وقطرة الزعفران.</span></li>
+          <li><b>القاعدة</b><span>قصة أبو حمزة، والوزن، والإنتاج والانتهاء، والمكونات بالعربي والإنجليزي.</span></li>
+          <li><b>داخل العلبة</b><span>اللي داخل مرصوص، وفوقه كرت «حيّاك.. وبيّاك» بختم أبو حمزة.</span></li>
+        </ol>
+      </div>
+      <div class="tin-stage">
+        <div id="exTin"></div>
+        <span class="label l" id="lb1" style="top:22%;left:4%">الغطاء + النافذة الشفافة</span>
+        <span class="label r" id="lb2" style="top:48%;right:2%">حزام قهوة بالجرين</span>
+        <span class="label l" id="lb3" style="bottom:22%;left:6%">القاعدة: المعلومات</span>
+        <span class="label r" id="lb4" style="top:36%;right:6%">اللي داخل + كرت الضيافة</span>
+        <div class="progress-ring"><i id="exProg"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POUCH ANATOMY -->
+  <section class="section" id="pouch">
+    <div class="wrap anat">
+      <div class="anat-stage">
+        <div class="anat-pouch" id="anatPouch">
+          <img id="anatImg" src="assets/img/pouch/coffee.webp" alt="الكيس">
+        </div>
+      </div>
+      <div>
+        <img class="section-icon" src="assets/img/icons/istikana-coffee.png" alt="">
+        <div class="eyebrow">تشريح الكيس</div>
+        <h2>الصدق <span class="hl">قبل الزينة</span></h2>
+        <p style="font-size:18px;margin-top:8px">اضغط على النقاط فوق الكيس، أو بدّل لون الحزام.</p>
+        <div class="swatches" id="sw"></div>
+        <div class="anat-pop" id="pop"></div>
+        <div class="hs-list" id="hsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDS -->
+  <section class="section ground-cream" id="bands">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-reveal><div class="eyebrow">نظام الأحزمة</div><h2>كل صنف.. <span class="hl">بلون حزامه</span></h2></div>
+        <p data-reveal>أرضية وحدة + لون كتابة واحد + لمسة زعفران. ممنوع الأحمر، والذهبي اللامع، والتدرجات.</p>
+      </div>
+      <div class="bands" id="bandGrid"></div>
+    </div>
+  </section>
+
+  <!-- RECT TIN -->
+  <section class="section ground-saffron" id="rect">
+    <div class="wrap rect-show">
+      <div data-reveal>
+        <div class="eyebrow" style="color:var(--coffee)">علبة كوكيز الزعفران · للهدية</div>
+        <h2>علبة <span class="hl">الكوكيز</span></h2>
+        <p style="font-size:19px;margin:12px 0 26px">كوكيز بالزعفران في علبة معدن تصلح للهدية: نفس الحزام، ونفس الغطاء بالنافذة الشفافة والحبل المجدول.. بشكل مستطيل. لفّها بإيدك، وافتح غطاها.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+                    <button class="btn" id="rectOpen">افتح الغطاء</button>
+          <a class="btn btn-cream" href="product.html?p=saffron-cookies">صفحة المنتج</a>
+        </div>
+      </div>
+      <div style="display:grid;place-items:center;min-height:460px"><div data-tin="rect" data-w="440" data-auto=".25" data-fill="cookies" id="rectTin"></div></div>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE -->
+  <section class="section">
+    <div class="wrap" style="text-align:center">
+      <img class="section-icon" src="assets/img/icons/door-coffee.png" alt="" style="margin-inline:auto">
+      <div class="eyebrow">العلبة تبقى</div>
+      <h2 data-reveal>ما تنرمى.. <span class="hl">تنحط على الرف</span></h2>
+      <div class="life">
+        <div class="st" data-reveal style="--d:0s"><span class="n"><img src="assets/img/icons/dates-coffee.png" alt=""></span><h3><small>أول</small>تنفتح للقعدة</h3><p>الغطاء بنافذة شفافة، واللي داخل يبيّن قبل لا تفتحه.</p></div>
+        <div class="st" data-reveal style="--d:.15s"><span class="n"><img src="assets/img/icons/basket-coffee.png" alt=""></span><h3><small>بعدين</small>يخلص اللي فيها</h3><p>لا تاكله بروحك: تتقسم بين الربع والأهل.</p></div>
+        <div class="st" data-reveal style="--d:.3s"><span class="n"><img src="assets/img/icons/dallah-coffee.png" alt=""></span><h3><small>وآخر شي</small>تبقى جنب الدلّة</h3><p>علبة معدن تصير جزء من البيت، مثل ما صارت عند أبو حمزة وولده.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTWORK -->
+  <section class="section ground-cream" id="art">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-reveal><div class="eyebrow">ملفات الطباعة</div><h2>الفن <span class="hl">مفرود</span></h2></div>
+        <p data-reveal>كل قطعة قبل لا تنطبع: الأغطية، والقواعد، والحزام قدّام وورا، وملصقات الأكياس. اضغط للتكبير.</p>
+      </div>
+      <div class="art" id="artGrid">
+        <figure class="tall" data-reveal><img src="assets/img/tin/lid-round.png" alt=""><figcaption>غطاء العلبة المدوّرة</figcaption></figure>
+        <figure class="tall" data-reveal style="--d:.05s"><img src="assets/img/tin/base-round.png" alt=""><figcaption>قاعدة العلبة المدوّرة</figcaption></figure>
+        <figure class="wide" data-reveal style="--d:.1s"><img src="assets/img/tin/band-front.jpg" alt=""><figcaption>الحزام · قدّام</figcaption></figure>
+        <figure class="wide" data-reveal style="--d:.15s"><img src="assets/img/tin/band-back.jpg" alt=""><figcaption>الحزام · ورا</figcaption></figure>
+        <figure class="wide" data-reveal><img src="assets/img/tin/lid-rectangular.png" alt=""><figcaption>غطاء علبة كوكيز الزعفران</figcaption></figure>
+        <figure class="wide" data-reveal style="--d:.05s"><img src="assets/img/tin/base-rectangular.png" alt=""><figcaption>قاعدة علبة كوكيز الزعفران</figcaption></figure>
+        <figure class="wide" style="grid-column:span 4" data-reveal><img src="assets/img/pouch-labels.png" alt=""><figcaption>ملصقات وجه الأكياس</figcaption></figure>
+        <figure class="wide" style="grid-column:span 4;grid-row:span 2" data-reveal><img src="assets/img/pouches-front-back-mockups.jpg" alt="" style="max-height:94%;max-width:96%"><figcaption>الأكياس: الوجه والظهر</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  /* hero image tilt */
+  const fam = $("#famImg");
+  $("#pkHero").addEventListener("pointermove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    fam.style.setProperty("--ry", (x * 14) + "deg"); fam.style.setProperty("--rx", (8 + y * -12) + "deg");
+  });
+
+  /* exploded tin – scroll driven */
+  const exEl = $("#exTin");
+  const ex = buildRoundTin(exEl, { h: 220, auto: 0, drag: false });
+  const lid = $(".lid-group", exEl), base = $(".base-group", exEl), card = $(".card-group", exEl);
+  const sec = $("#tin"), steps = $$("#steps li");
+  const H = 220;
+  function onScroll() {
+    const r = sec.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    ex.rot = -84 + p * 540; ex.apply();
+    const e = Math.min(1, Math.max(0, (p - .45) / .3));
+    const ease = 1 - Math.pow(1 - e, 3);
+    lid.style.transform = `translateY(${-H * 1.05 * ease}px)`;
+    base.style.transform = `translateY(${H * .5 * ease}px)`;
+    const c = Math.min(1, Math.max(0, (p - .62) / .25)), cEase = 1 - Math.pow(1 - c, 3);
+    card.style.transform = `translateY(${-H * .62 * cEase}px)`;
+    const k = Math.min(steps.length - 1, Math.floor(p * steps.length * .999));
+    steps.forEach((s, i) => s.classList.toggle("on", i === k));
+    $("#lb1").classList.toggle("on", e > .5);
+    $("#lb2").classList.toggle("on", p > .2);
+    $("#lb3").classList.toggle("on", e > .7);
+    $("#lb4").classList.toggle("on", c > .8);
+    $("#exProg").style.width = p * 100 + "%";
+    exEl.querySelector(".tilt3d").style.setProperty("--tx", (-14 - ease * 14) + "deg");
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* pouch anatomy */
+  const spots = [
+    { x: 50, y: 5, t: "كيس ورقي يتسكّر", d: "كيس ورقي (كرافت) يتدوّر، ويتسكّر بعد الفتح بدون ما يخرب، ويوقف على الرف." },
+    { x: 25, y: 27, t: "الشعار", d: "الشعار على الوجه: الدلّة قايمة في قلب الاسم، وقطرة الزعفران فوقه." },
+    { x: 73, y: 28, t: "اسم الصنف", d: "اسم الصنف عريض بخط مشرق، وتحته وصفه: مطحونة، يعدّل المزاج، مقرمش، مشكّلة." },
+    { x: 76, y: 42, t: "بنَفَس أبو حمزة", d: "سطر واحد بالرقعة، صوت أبو حمزة على كل كيس." },
+    { x: 27, y: 51, t: "ختم أبو حمزة", d: "أبو حمزة شخصية افتراضية ترمز لكبير البيت اللي يعرفه كل بحريني، وختمه على كل علبة ضمان." },
+    { x: 66, y: 55, t: "حزام بلون الصنف", d: "قهوة، كريمي، زعفران، بلّوط: كل صنف بلون حزامه، وجملته عليه بالرقعة." },
+    { x: 51, y: 71, t: "النافذة الشفافة", d: "نافذة شفافة تشوف منها اللي داخل. الصدق قبل الزينة." }
+  ];
+  const ap = $("#anatPouch");
+  ap.insertAdjacentHTML("beforeend", spots.map((s, i) => `<button class="hotspot" style="left:${s.x}%;top:${s.y}%" data-i="${i}">${(i + 1).toLocaleString("ar-EG")}</button>`).join(""));
+  $("#hsList").innerHTML = spots.map((s, i) => `<button data-i="${i}">${s.t}</button>`).join("");
+  function showSpot(i) {
+    const s = spots[i];
+    const pop = $("#pop"); pop.classList.remove("swap"); void pop.offsetWidth; pop.classList.add("swap");
+    pop.innerHTML = `<div class="n">النقطة ${(i + 1).toLocaleString("ar-EG")} من ${spots.length.toLocaleString("ar-EG")}</div><h3>${s.t}</h3><p>${s.d}</p>`;
+    $$(".hotspot", ap).forEach(h => h.classList.toggle("active", +h.dataset.i === i));
+    $$("#hsList button").forEach(h => h.classList.toggle("on", +h.dataset.i === i));
+  }
+  document.addEventListener("click", e => { const h = e.target.closest("#anatPouch .hotspot, #hsList button"); if (h) { showSpot(+h.dataset.i); clearInterval(auto); } });
+  let si = 0; showSpot(0);
+  let auto = setInterval(() => showSpot(si = (si + 1) % spots.length), 3500);
+  const pouches = ["coffee", "tea", "mitay", "nuts"].map(byId);
+  $("#sw").innerHTML = pouches.map((p, i) => `<button data-id="${p.id}" class="${i ? "" : "on"}"><i style="background:${p.hex}"></i>${p.name} · ${p.band}</button>`).join("");
+  $("#sw").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#sw button").forEach(x => x.classList.toggle("on", x === b));
+    ap.classList.add("flip");
+    setTimeout(() => { $("#anatImg").src = byId(b.dataset.id).img; ap.classList.remove("flip"); }, 450);
+  };
+  /* gentle 3D sway of the pouch with the pointer */
+  $(".anat-stage").addEventListener("pointermove", e => {
+    if (ap.classList.contains("flip")) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    ap.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 12}deg)`;
+  });
+  $(".anat-stage").addEventListener("pointerleave", () => ap.style.transform = "");
+
+  /* bands */
+  const bandData = [
+    { n: "قهوة", hex: "#4A2C1D", img: "coffee", line: "قهوته تسبق السؤال", fg: "#F5EDE0" },
+    { n: "كريمي", hex: "#F5EDE0", img: "tea", line: "استكانة وحدة.. ما تكفي", fg: "#4A2C1D" },
+    { n: "زعفران", hex: "#D9922E", img: "mitay", line: "قرمشة.. مع استكانة الشاي", fg: "#4A2C1D" },
+    { n: "بلّوط", hex: "#B06F3C", img: "nuts", line: "حبة وحبة.. وتكمل السالفة", fg: "#F5EDE0" },
+    { n: "قهوة بالجرين", hex: "#4A2C1D", img: null, line: "حيّاك.. وبيّاك", fg: "#F5EDE0", grain: 1 }
+  ];
+  $("#bandGrid").innerHTML = bandData.map((b, i) => `
+    <div class="band" data-reveal style="--d:${i * .07}s">
+      <div class="sw" style="background:${b.hex}${b.grain ? " url(assets/img/ground-coffee-grain.jpg) center/cover" : ""}">
+        ${b.img ? `<img src="assets/img/pouch/${b.img}.webp" alt="">` : `<img src="assets/img/tin/lid-round.png" alt="" style="height:140px">`}
+      </div>
+      <div class="meta"><b>${b.n}</b><code>${b.hex}</code><span class="voice">«${b.line}»</span></div>
+    </div>`).join("");
+
+  /* rect tin */
+  $("#rectOpen").onclick = e => {
+    const el = $("#rectTin"); el.classList.toggle("explode");
+    e.target.textContent = el.classList.contains("explode") ? "سكّر الغطاء" : "افتح الغطاء";
+  };
+
+  /* lightbox */
+  const lb = $("#lb");
+  $("#artGrid").onclick = e => { const f = e.target.closest("figure"); if (!f) return; $("img", lb).src = $("img", f).src; lb.classList.add("open"); };
+  lb.onclick = () => lb.classList.remove("open");
+</script>
+</body>
+</html>

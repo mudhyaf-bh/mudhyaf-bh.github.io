@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من نحن | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .ab-hero { padding: 90px 0 110px; position: relative; overflow: hidden; }
+  .ab-hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .ab-hero .lines p { font-size: 21px; margin-bottom: 14px; }
+  .ab-hero .lines p .w { display: inline-block; opacity: 0; transform: translateY(14px); transition: all .6s var(--ease); }
+  .ab-hero .lines.in p .w { opacity: 1; transform: none; }
+  .ab-hero .seal-big { position: relative; display: grid; place-items: center; }
+  .ab-hero .seal-big img { width: 400px; animation: stamp 1.1s var(--ease) both .4s; }
+  .ab-hero .seal-big::before { content: ""; position: absolute; width: 470px; height: 470px; border-radius: 50%; border: 2px dashed var(--coffee); opacity: .3; animation: spinSlow 40s linear infinite; }
+  .ab-hero .frond-deco { width: 500px; opacity: .3; bottom: -100px; left: -100px; --rot: 30deg; }
+  .quote { font-size: 22px; font-weight: 900; color: var(--coffee); border-inline-start: 5px solid var(--saffron); padding-inline-start: 18px; margin-top: 26px; }
+
+  /* flip cards */
+  .flips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .flip { perspective: 1200px; height: 300px; cursor: pointer; }
+  .flip .in3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--spring); }
+  .flip:hover .in3d, .flip.on .in3d { transform: rotateY(180deg); }
+  .flip .f, .flip .b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; border: 2px solid var(--coffee); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .flip .f { background: var(--paper); box-shadow: 0 8px 0 var(--coffee); }
+  .flip .f small { font-weight: 800; color: var(--oak); }
+  .flip .f h3 { font-size: 40px; }
+  .flip .f .tap { font-size: 13px; font-weight: 800; opacity: .6; }
+  .flip .b { transform: rotateY(180deg); background: var(--coffee) url("assets/img/ground-coffee-grain.jpg") center/cover; color: var(--cream); font-size: 18px; font-weight: 700; justify-content: center; }
+  .flip .b b { color: var(--saffron); display: block; margin-bottom: 8px; font-size: 15px; }
+
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--coffee); border-radius: 26px; overflow: hidden; }
+  .values div { padding: 30px 26px; border-inline-start: 2px solid var(--coffee); transition: background .3s; }
+  .values div:first-child { border-inline-start: 0; }
+  .values div:hover { background: var(--saffron); }
+  .values h3 { font-size: 26px; }
+  .values .vi { width: 50px; height: 50px; object-fit: contain; margin-bottom: 14px; transition: transform .4s var(--spring); }
+  .values div:hover .vi { transform: translateY(-4px); }
+  .values .q { font-weight: 900; color: var(--oak); margin-bottom: 6px; }
+  .values div:hover .q { color: var(--coffee); }
+
+  .aud { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 40px; border-radius: 30px; border: 2px solid var(--coffee); background: var(--paper); box-shadow: 0 10px 0 var(--coffee); }
+  .aud img { width: 130px; }
+
+  .ph-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 50px; }
+  .ph-list > div { padding: 26px 0; border-bottom: 2px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; }
+  .ph-list .pic { width: 72px; height: 72px; border-radius: 20px; background: var(--saffron); border: 2px solid var(--coffee); display: grid; place-items: center; transition: transform .4s var(--spring); }
+  .ph-list .pic img { width: 44px; height: 44px; object-fit: contain; }
+  .ph-list > div:hover .pic { transform: translateY(-4px); }
+  .ph-list .pn { display: block; font-size: 14px; font-weight: 900; color: var(--oak); }
+  .ph-list h3 { margin-bottom: 4px; }
+
+  /* story: the whole story sits on one screen; one short scroll step (or a click) per chapter */
+  #story { position: relative; }
+  .story-track { --step: 120px; position: relative; height: calc(100vh - var(--header) + 3 * var(--step) + 80px); }
+  .story-pin { position: sticky; top: var(--header); height: calc(100vh - var(--header)); display: flex; align-items: center; overflow: hidden; }
+  .story-pin > .wrap { padding-block: 24px; }
+  .story-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(16px, 3.4vh, 36px); }
+  .story-head h2 { margin: 0; }
+  .story-head .eyebrow { color: var(--kraft); }
+  .story-nav { display: flex; gap: 10px; }
+  .story-nav button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--cream); color: var(--cream); font-size: 22px; font-weight: 900; display: grid; place-items: center; transition: background .2s, border-color .2s, color .2s, opacity .2s; }
+  .story-nav button:hover:not(:disabled) { background: var(--saffron); border-color: var(--saffron); color: var(--coffee); }
+  .story-nav button:disabled { opacity: .3; cursor: default; }
+  .story { display: grid; grid-template-columns: auto 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .clock-col { text-align: center; min-width: 260px; }
+  .clock { width: min(320px, 36vh); aspect-ratio: 1; position: relative; margin: 0 auto; }
+  .clock svg { width: 100%; height: 100%; display: block; }
+  .clock .hand { transform-origin: 170px 170px; transition: transform 1.2s var(--spring); }
+  .clock-time { font-size: clamp(28px, 2.5vw, 38px); font-weight: 900; color: var(--saffron); margin-top: 14px; line-height: 1.35; }
+  .clock-lbl { font-weight: 800; opacity: .85; }
+  .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: clamp(16px, 3.4vh, 30px); }
+  .tl button { text-align: start; padding: 9px 14px 11px; border-radius: 14px; border: 2px solid rgba(245,237,224,.25); color: var(--cream); line-height: 1.4; transition: background .25s, border-color .25s, color .25s; }
+  .tl button b { display: block; font-size: 16px; font-weight: 900; }
+  .tl button small { font-size: 13px; font-weight: 700; opacity: .8; }
+  .tl button.done { border-color: rgba(217,146,46,.7); }
+  .tl button:hover:not(.on) { border-color: var(--cream); }
+  .tl button.on { background: var(--saffron); border-color: var(--saffron); color: var(--coffee); }
+  .chapters { display: grid; }
+  .chapters .ch { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s .4s; }
+  .chapters .ch.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s var(--ease) .1s, transform .45s var(--ease) .1s, visibility 0s; }
+  .chapters .ch .k { font-weight: 900; color: var(--saffron); margin-bottom: 4px; }
+  .chapters .ch h3 { font-size: clamp(26px, 2.3vw, 34px); margin-bottom: 10px; }
+  .chapters .ch p { font-size: clamp(17px, 1.25vw, 20px); }
+  .chapters .ch .say { font-size: 30px; color: var(--saffron); margin-top: 12px; display: block; }
+  .story-hint { margin-top: 18px; font-size: 13px; font-weight: 800; opacity: .6; }
+  .moral { text-align: center; padding: 70px 0 100px; }
+  .moral h2 { max-width: 820px; margin: 0 auto 14px; }
+  .note { font-size: 14px; opacity: .7; }
+  @media (max-width: 960px) {
+    .ab-hero .wrap, .story, .ph-list { grid-template-columns: 1fr; }
+    .flips { grid-template-columns: 1fr 1fr; } .values { grid-template-columns: 1fr 1fr; }
+    .story-track { height: auto; }
+    .story-pin { position: relative; top: 0; height: auto; padding-top: 70px; }
+    .tl { grid-template-columns: 1fr 1fr; }
+    .ab-hero .seal-big img { width: 280px; } .ab-hero .seal-big::before { width: 330px; height: 330px; }
+    .aud { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-page="about">
+<main>
+  <section class="ab-hero ground-cream">
+    <img class="frond-deco" src="assets/img/frond-kraft.png" alt="">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">من نحن</div>
+        <h1>في كل بيت.. <span class="hl">أبو حمزة</span></h1>
+        <div class="lines" id="lines">
+          <p>كان.. في كل بيت بحريني.. كان فيه أبو حمزة. ما كان يحتاج أحد يناديه. أول ما ينطرق الباب تلقاه قايم: الدلّة على النار، والصينية مرتّبة، والقدوع جاهز. الحلويات والمكسرات والمتاي في أماكنها، والخنفروش الحار موجود.</p>
+          <p>والحين.. بس.. تغيّرت الأيام. صرنا مشغولين: الدوام طويل، والبيوت أصغر، والوقت ما يكفي. والضيوف للحين يجون.. والواجب ضلّ واجب.</p>
+          <p>ومن هني جا مِضياف يسدّ الفجوة، ويرجّع العادة الأسبوعية اللي كانت في كل بيت وكل فريج.</p>
+        </div>
+        <div class="quote">ما نبيع حلويات.. نبيع القعدة جاهزة.</div>
+      </div>
+      <div class="seal-big"><img src="assets/img/seal-full.png" alt="ختم أبو حمزة"></div>
+    </div>
+  </section>
+
+  <div class="marquee ground-saffron"><div class="marquee-track" id="mq"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div data-reveal><div class="eyebrow">مِضياف بسطور</div><h2>خمس كلمات.. <span class="hl">ونَفَس واحد</span></h2></div><p data-reveal>مرّر أو اضغط على الكرت عشان ينقلب.</p></div>
+      <div class="flips" id="flips"></div>
+    </div>
+  </section>
+
+  <section class="section ground-cream" style="padding-top:80px">
+    <div class="wrap">
+      <div class="section-head"><div data-reveal><div class="eyebrow">القيم</div><h2>أربع قيم <span class="hl">ما نتنازل عنها</span></h2></div></div>
+      <div class="values" data-reveal>
+        <div><img class="vi" src="assets/img/icons/dallah-coffee.png" alt=""><div class="q">«لا تاكله بروحك»</div><h3>الكرم</h3></div>
+        <div><img class="vi" src="assets/img/icons/palm-coffee.png" alt=""><div class="q">نحترم الأصل قبل لا نجدّده</div><h3>الأصالة</h3></div>
+        <div><img class="vi" src="assets/img/icons/mabkhara-coffee.png" alt=""><div class="q">نطوّر النكهة بطابع جيل زد.. والأصل ثابت</div><h3>التجديد</h3></div>
+        <div><img class="vi" src="assets/img/icons/istikana-coffee.png" alt=""><div class="q">أبو حمزة شخصية افتراضية، والمكونات واضحة</div><h3>الصدق</h3></div>
+      </div>
+      <div class="aud" style="margin-top:50px" data-reveal>
+        <img src="assets/img/icons/door-coffee.png" alt="">
+        <div><div class="eyebrow">جمهورنا</div><h3 style="font-size:30px;margin-bottom:6px">جيل زد البحريني</h3><p style="font-size:19px">جماعات المذاكرة والشلّة، والموظفين الجدد اللي يستقبلون ربعهم وأهلهم كل أسبوع.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="philosophy">
+    <div class="wrap">
+      <div class="section-head"><div data-reveal><div class="eyebrow">فلسفتنا</div><h2>الكرم ما يبي تعب.. <span class="hl">يبي نَفَس</span></h2></div></div>
+      <div class="ph-list" id="phList"></div>
+    </div>
+  </section>
+
+  <section class="ground-coffee on-dark" id="story">
+    <div class="story-track" id="storyTrack">
+      <div class="story-pin">
+        <div class="wrap">
+          <div class="story-head">
+            <div><div class="eyebrow">القصة المساندة</div><h2>خميس <span class="hl">حمزة</span></h2></div>
+            <div class="story-nav">
+              <button id="stPrev" aria-label="الجزء اللي قبل">→</button>
+              <button id="stNext" aria-label="الجزء اللي بعد">←</button>
+            </div>
+          </div>
+          <div class="story">
+            <div class="clock-col">
+              <div class="clock">
+                <svg viewBox="0 0 340 340" aria-hidden="true">
+                  <circle cx="170" cy="170" r="160" fill="#F5EDE0" stroke="#D9922E" stroke-width="8"/>
+                  <circle cx="170" cy="170" r="140" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-dasharray="2 20.9"/>
+                  <g id="ticks"></g>
+                  <line class="hand" id="hH" x1="170" y1="170" x2="170" y2="85" stroke="#4A2C1D" stroke-width="12" stroke-linecap="round"/>
+                  <line class="hand" id="mH" x1="170" y1="170" x2="170" y2="50" stroke="#B06F3C" stroke-width="7" stroke-linecap="round"/>
+                  <circle cx="170" cy="170" r="12" fill="#D9922E"/>
+                </svg>
+              </div>
+              <div class="clock-time" id="cT">الساعة ثلاث</div>
+              <div class="clock-lbl" id="cL">عصر الخميس</div>
+            </div>
+            <div>
+              <div class="tl" id="tl" role="tablist">
+                <button data-i="0" role="tab"><b>البداية</b><small>ثلاث العصر</small></button>
+                <button data-i="1" role="tab"><b>المشكلة</b><small>أربع العصر</small></button>
+                <button data-i="2" role="tab"><b>الذروة</b><small>سبع ونص</small></button>
+                <button data-i="3" role="tab"><b>الحل</b><small>سبع وأربعين</small></button>
+              </div>
+              <div class="chapters" id="chapters">
+                <div class="ch" data-h="15" data-m="0" data-t="الساعة ثلاث" data-l="عصر الخميس">
+                  <div class="k">البداية</div><h3>فريج قديم.. ودلّة نحاس</h3>
+                  <p>النخلة في حوش البيت تظلّل نصّه، وعلى الرف دلّة نحاس كان أبو حمزة يحمّيها كل خميس قبل المغرب، لين صار صوت فناجينها موعد العائلة. اليوم أبو حمزة كبر، يقعد عند الباب ويسلّم على اللي يمرّ، والقعدة صارت على ولده حمزة (٢٦ سنة، موظف).</p>
+                </div>
+                <div class="ch" data-h="16" data-m="0" data-t="الساعة أربع" data-l="رسالة في قروب العائلة">
+                  <div class="k">المشكلة</div><h3>«الليلة القعدة عندكم.. عشرين نفر»</h3>
+                  <p>حمزة عالق في الدوام لين سبع. الصينية فاضية، والدلّة باردة، وما في وقت يمرّ السوق.</p>
+                </div>
+                <div class="ch" data-h="19" data-m="30" data-t="الساعة سبع ونص" data-l="انطرق الباب قبل الموعد">
+                  <div class="k">الذروة</div><h3>لا قهوة، ولا قدوع، ولا وقت</h3>
+                  <p>انطرق الباب قبل الموعد بساعة، وحمزة للحين في الزحمة. قام أبو حمزة يفتح للضيوف ويدخّلهم المجلس، واتصل بولده: «الضيوف وصلوا..»</p>
+                  <span class="voice say">والضيف ما يستنّى</span>
+                </div>
+                <div class="ch" data-h="19" data-m="40" data-t="سبع وأربعين" data-l="طلب واحد من الموقع">
+                  <div class="k">الحل</div><h3>مِضياف</h3>
+                  <p>من سيارته فتح حمزة موقع مِضياف، واختار «سداسية العلا». وقبل لا يوصل، طقّ الباب مرة ثانية: الضيافة وصلت. عشر دقايق.. والدلّة على النار، والصينية مرتّبة. ومن مكانه في المجلس ابتسم أبو حمزة: «انزين.. الحين صرت مِضياف».</p>
+                </div>
+              </div>
+              <div class="story-hint">انزل شوي أو اضغط على الوقت، وتكمل القصة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="moral">
+        <h2 data-reveal class="voice" style="white-space:normal">مِضياف ما سوّى الضيافة عنه.. <span class="hl">رجّعها له.</span></h2>
+        <p data-reveal style="margin:16px 0 30px">ومن ذيك الليلة رجعت قعدة الخميس، وعلبة التمر صارت على الرف جنب الدلّة.</p>
+        <a class="btn btn-saffron" href="product.html?p=ola" data-reveal>اختار سداسية العلا <span class="arrow">←</span></a>
+        <p class="note" style="margin-top:30px">أبو حمزة وولده حمزة شخصيات افتراضية من دليل الهوية، مو زبائن حقيقيين.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  /* word-by-word reveal */
+  const lines = $("#lines"); let wi = 0;
+  $$("p", lines).forEach(p => { p.innerHTML = p.textContent.split(" ").map(w => `<span class="w" style="transition-delay:${(wi++) * .025}s">${w}</span>`).join(" "); });
+  setTimeout(() => lines.classList.add("in"), 300);
+
+  /* marquee */
+  const ml = ["الفكرة: براند ضيافة بحريني لجيل زد", "حيّاك.. وبيّاك", "الكرم البحريني يبقى عايش", "بنَفَس أبو حمزة"];
+  const h = ml.map(l => `<span>${l}</span>`).join(""); $("#mq").innerHTML = h + h + h + h;
+
+  /* flip cards */
+  const fl = [
+    ["الفكرة", "براند ضيافة بحريني لجيل زد: ياخذ أصالة القديم وكرم العربي، ويقدّمها جاهزة بشكل حديث."],
+    ["الغاية", "الكرم البحريني يبقى عايش في حياة الجيل الجديد.. مو بس ذكرى في بيت الجد."],
+    ["الرؤية", "أول اسم يخطر على بال الشباب البحريني إذا ضيّفوا ربعهم وأهلهم."],
+    ["الرسالة", "نجهّز ضيافة البيت البحريني في أكياس وعلب جاهزة للتقديم، ونحكيها بصوت أبو حمزة."],
+    ["الوعد", "كل علبة تخلّيك مِضياف: طعم أصيل، ونكهة جديدة، وجاهزة تقدّمها مثل ما هي."]
+  ];
+  $("#flips").innerHTML = fl.map(([t, d], i) => `
+    <div class="flip" data-reveal style="--d:${i * .08}s"><div class="in3d">
+      <div class="f"><small>${(i + 1).toLocaleString("ar-EG")} / ٥</small><h3>${t}</h3><span class="tap">اقلب الكرت ↻</span></div>
+      <div class="b"><b>${t}</b>${d}</div>
+    </div></div>`).join("");
+  $("#flips").onclick = e => { const f = e.target.closest(".flip"); if (f) f.classList.toggle("on"); };
+
+  /* philosophy, from the same data as the home page */
+  $("#phList").innerHTML = PHILOSOPHY.map((x, i) => `<div data-reveal style="--d:${(i % 2) * .08}s">
+    <span class="pic"><img src="assets/img/icons/${x.ic}-coffee.png" alt=""></span>
+    <div><span class="pn">${arNum(i + 1)}</span><h3>${x.t}</h3><p>${x.d}</p></div></div>`).join("");
+
+  /* clock ticks */
+  $("#ticks").innerHTML = Array.from({ length: 12 }, (_, i) => `<line x1="170" y1="22" x2="170" y2="${i % 3 ? 36 : 46}" stroke="#4A2C1D" stroke-width="${i % 3 ? 3 : 6}" transform="rotate(${i * 30} 170 170)"/>`).join("");
+  /* story: one short scroll step (or a click) moves to the next chapter */
+  let hTot = 0, mTot = 0, lastH = 15, lastM = 0;
+  const setClock = (hh, mm) => {
+    const mins = (hh * 60 + mm) - (lastH * 60 + lastM);
+    hTot += mins * .5; mTot += mins * 6; lastH = hh; lastM = mm;
+    $("#hH").style.transform = `rotate(${90 + hTot}deg)`; // starts at 3:00
+    $("#mH").style.transform = `rotate(${mTot}deg)`;
+  };
+  const chs = $$("#chapters .ch"), tlb = $$("#tl button"), track = $("#storyTrack");
+  const STEP = 120, pinned = matchMedia("(min-width: 961px)");
+  let cur = -1;
+  function show(i) {
+    i = Math.max(0, Math.min(chs.length - 1, i));
+    if (i === cur) return;
+    const first = cur < 0; cur = i;
+    chs.forEach((c, k) => c.classList.toggle("on", k === i));
+    tlb.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); b.setAttribute("aria-selected", k === i); });
+    const c = chs[i];
+    setClock(+c.dataset.h, +c.dataset.m);
+    $("#cT").textContent = c.dataset.t; $("#cL").textContent = c.dataset.l;
+    $("#stPrev").disabled = i === 0; $("#stNext").disabled = i === chs.length - 1;
+    if (!first) $("#cT").animate([{ transform: "scale(1.2)" }, { transform: "scale(1)" }], { duration: 500, easing: "cubic-bezier(.34,1.56,.64,1)" });
+  }
+  const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 0;
+  const into = () => headerH() - track.getBoundingClientRect().top; // px scrolled since the story pinned
+  function go(i) {
+    i = Math.max(0, Math.min(chs.length - 1, i));
+    if (!pinned.matches) return show(i);
+    scrollTo({ top: scrollY + i * STEP + 2 - into(), behavior: "smooth" });
+  }
+  let raf = 0;
+  const fromScroll = () => { raf = 0; if (pinned.matches) show(Math.floor((into() + STEP * .4) / STEP)); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(fromScroll); }, { passive: true });
+  $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
+  $("#stPrev").onclick = () => go(cur - 1);
+  $("#stNext").onclick = () => go(cur + 1);
+  show(0); fromScroll();
+</script>
+</body>
+</html>

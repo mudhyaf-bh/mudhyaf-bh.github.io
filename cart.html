@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قعدتك | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cart-top { padding: 50px 0 30px; }
+  .cart-top h1 { font-size: clamp(40px, 5vw, 64px); }
+  .stepper { display: flex; align-items: center; gap: 0; margin-top: 26px; max-width: 620px; }
+  .stepper .s { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--coffee); opacity: .45; transition: opacity .4s; white-space: nowrap; }
+  .stepper .s b { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--coffee); display: grid; place-items: center; font-weight: 900; transition: background .4s, color .4s; }
+  .stepper .s.on, .stepper .s.done { opacity: 1; }
+  .stepper .s.on b { background: var(--saffron); }
+  .stepper .s.done b { background: var(--coffee); color: var(--cream); }
+  .stepper .bar { flex: 1; height: 3px; background: var(--line); margin: 0 14px; position: relative; overflow: hidden; border-radius: 3px; }
+  .stepper .bar i { position: absolute; inset: 0; background: var(--coffee); transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease); }
+  .stepper .bar.done i { transform: scaleX(1); }
+
+  .view { display: none; }
+  .view.on { display: block; animation: drip .6s var(--spring); }
+  .cart-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; padding-bottom: 100px; }
+  .lines { display: flex; flex-direction: column; gap: 16px; }
+  .ln { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: center; padding: 16px; border-radius: 22px; background: var(--paper); border: 2px solid var(--coffee); box-shadow: 0 5px 0 var(--coffee); transition: transform .5s var(--ease), opacity .4s; }
+  .ln.out { transform: translateX(-120%) rotate(-4deg); opacity: 0; }
+  .ln .th { width: 110px; height: 110px; border-radius: 16px; background: var(--cream); display: grid; place-items: center; overflow: hidden; }
+  .ln .th img { max-height: 96px; max-width: 96px; object-fit: contain; transition: transform .5s var(--spring); }
+  .ln:hover .th img { transform: scale(1.1) rotate(-5deg); }
+  .ln h3 { font-size: 22px; }
+  .ln .sub { font-size: 14px; color: var(--oak); font-weight: 800; }
+  .ln .voice { font-size: 18px; color: var(--coffee); }
+  .ln .end { display: flex; flex-direction: column; align-items: end; gap: 10px; }
+  .ln .lt { font-weight: 900; font-size: 20px; color: var(--coffee); }
+  .ln .rm { font-size: 13px; font-weight: 800; color: var(--oak); text-decoration: underline; }
+  .aside { position: sticky; top: calc(var(--header) + 20px); display: flex; flex-direction: column; gap: 18px; }
+  .box { border-radius: 24px; border: 2px solid var(--coffee); background: var(--cream); padding: 24px; }
+  .sum-row { display: flex; justify-content: space-between; padding: 8px 0; font-weight: 700; }
+  .sum-row.total { border-top: 2px dashed rgba(74,44,29,.3); margin-top: 8px; padding-top: 14px; font-size: 24px; font-weight: 900; color: var(--coffee); }
+  .free { font-size: 14px; font-weight: 800; margin: 6px 0 16px; }
+  .free .track { height: 10px; border-radius: 10px; background: var(--paper); border: 1.5px solid var(--coffee); overflow: hidden; margin-top: 6px; }
+  .free .track i { display: block; height: 100%; background: var(--saffron); transition: width .8s var(--spring); }
+  .gcard { position: relative; border-radius: 20px; padding: 26px 22px; text-align: center; background: var(--paper) url("assets/img/paper-grain.jpg") center/300px; background-blend-mode: multiply; border: 2px solid var(--coffee); overflow: hidden; transform: rotate(-1.5deg); transition: transform .4s var(--spring); }
+  .gcard:hover { transform: rotate(0) scale(1.02); }
+  .gcard img.s { width: 70px; margin: 0 auto 6px; }
+  .gcard .voice { font-size: 30px; color: var(--coffee); display: block; }
+  .gcard .nm { font-size: 26px; font-weight: 900; color: var(--saffron); min-height: 1.4em; }
+  .gcard .nm.pop { animation: drip .3s var(--spring); }
+  .gcard small { display: block; opacity: .6; margin-top: 4px; font-size: 12px; }
+  .gcard::before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(74,44,29,.35); border-radius: 14px; pointer-events: none; }
+
+  .empty { text-align: center; padding: 40px 0 100px; }
+  .tray-ill { width: 300px; height: 170px; margin: 0 auto 26px; position: relative; }
+  .tray-ill .t { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; border-radius: 50%; background: var(--coffee); box-shadow: 0 8px 0 var(--tamr); }
+  .tray-ill .t::before { content: ""; position: absolute; inset: 8px 18px; border-radius: 50%; border: 2px dashed rgba(245,237,224,.4); }
+  .tray-ill img { position: absolute; width: 90px; left: 50%; bottom: 40px; margin-left: -45px; animation: floaty 3s ease-in-out infinite; opacity: .9; }
+  .empty h2 { margin-bottom: 8px; }
+  .empty .grid-products { margin-top: 50px; text-align: right; }
+
+  .form-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; padding-bottom: 100px; }
+  .form-card { border-radius: 26px; border: 2px solid var(--coffee); background: var(--paper); padding: 30px; box-shadow: 0 8px 0 var(--coffee); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; }
+  .opt span { display: block; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); font-weight: 800; cursor: pointer; transition: all .25s; }
+  .opt span small { display: block; font-weight: 600; opacity: .7; font-size: 13px; }
+  .opt input:checked + span { border-color: var(--coffee); background: var(--cream); box-shadow: 0 4px 0 var(--coffee); }
+  .mini-lines .ml { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; }
+  .mini-lines .ml span:first-child { display: flex; gap: 8px; align-items: center; }
+  .mini-lines img { width: 34px; height: 34px; object-fit: contain; }
+
+  .done { text-align: center; padding: 30px 0 110px; position: relative; }
+  .done .tinbox { display: grid; place-items: center; height: 360px; }
+  .done h1 { margin: 10px 0; }
+  .done .ord { display: inline-block; font-weight: 900; padding: 8px 20px; border-radius: 99px; border: 2px dashed var(--coffee); margin: 10px 0 30px; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 150; overflow: hidden; }
+  .confetti i { position: absolute; top: -40px; width: 14px; height: 18px; background: var(--saffron); border-radius: 50% 0 50% 50%; animation: conf linear forwards; }
+  .confetti i.c { background: var(--coffee); } .confetti i.k { background: var(--kraft); }
+  .confetti img { position: absolute; top: -60px; width: 40px; animation: conf linear forwards; }
+  @keyframes conf { to { transform: translateY(115vh) rotate(720deg); } }
+  @media (max-width: 960px) { .cart-grid, .form-grid { grid-template-columns: 1fr; } .aside { position: relative; top: 0; } .ln { grid-template-columns: 80px 1fr; } .ln .th { width: 80px; height: 80px; } .ln .end { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; } }
+</style>
+</head>
+<body data-page="cart">
+<main>
+  <div class="wrap cart-top">
+    <div class="eyebrow">السلة</div>
+    <h1>قعدتك</h1>
+    <div class="stepper" id="stepper">
+      <div class="s on" data-s="1"><b>١</b>القعدة</div><div class="bar"><i></i></div>
+      <div class="s" data-s="2"><b>٢</b>التفاصيل</div><div class="bar"><i></i></div>
+      <div class="s" data-s="3"><b>٣</b>تم</div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="view on wrap" id="v1">
+    <div class="cart-grid" id="filled">
+      <div class="lines" id="lines"></div>
+      <div class="aside">
+        <div class="box">
+          <h3 style="margin-bottom:10px">ملخّص القعدة</h3>
+          <div class="sum-row"><span>المجموع</span><span id="sub"></span></div>
+          <div class="sum-row"><span>التوصيل</span><span id="ship"></span></div>
+          <div class="free" id="free"></div>
+          <div class="sum-row total"><span>الإجمالي</span><span id="tot"></span></div>
+          <button class="btn btn-block" id="toStep2" style="margin-top:16px">كمّل الطلب <span class="arrow">←</span></button>
+        </div>
+        <div class="box">
+          <div class="field" style="margin-bottom:14px"><label for="guest">اسم ضيفك (نكتبه على كرت «حيّاك»)</label><input id="guest" placeholder="مثلاً: بو جاسم" maxlength="22"></div>
+          <div class="gcard">
+            <img class="s" src="assets/img/seal-ink-coffee.png" alt="">
+            <span class="voice">حيّاك.. وبيّاك</span>
+            <div class="nm" id="gname">يا ضيفنا</div>
+            <small>كرت «حيّاك» يجي مع الطلب</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="empty" id="empty">
+      <div class="tray-ill"><div class="t"></div><img src="assets/img/icons/dallah-coffee.png" alt=""></div>
+      <h2>القعدة فاضية.. <span class="hl">ويش ناقصها؟</span></h2>
+      <p class="muted">الضيف ما يستنّى. ابدأ بعلبة التمر.. أول الضيافة.</p>
+      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="shop.html">روح المتجر</a><a class="btn btn-saffron" href="product.html?p=jood">جرّب رباعية الجود</a></div>
+      <div class="grid-products" id="suggest"></div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="view wrap" id="v2">
+    <div class="form-grid">
+      <form class="form-card" id="form">
+        <h3 style="margin-bottom:18px">وين نوصّل القعدة؟</h3>
+        <div class="two">
+          <div class="field"><label>الاسم</label><input placeholder="اسمك" required autocomplete="name"></div>
+          <div class="field"><label>رقم الجوال</label><input placeholder="+973 3xxx xxxx" dir="ltr" style="text-align:right" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>المنطقة</label><select><option>المنامة</option><option>المحرق</option><option>الرفاع</option><option>مدينة عيسى</option><option>مدينة حمد</option><option>سترة</option><option>البديع</option></select></div>
+          <div class="field"><label>وقت القعدة</label><input type="datetime-local"></div>
+        </div>
+        <label style="font-weight:800;color:var(--coffee);display:block;margin-bottom:8px">الاستلام</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="d" checked><span>توصيل سريع<small>لين الباب</small></span></label>
+          <label class="opt"><input type="radio" name="d"><span>استلام<small>نرسل لك المكان برسالة على رقمك</small></span></label>
+        </div>
+        <label style="font-weight:800;color:var(--coffee);display:block;margin-bottom:8px">الدفع</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p" checked><span>بنفت باي<small>الدفع من الموقع</small></span></label>
+          <label class="opt"><input type="radio" name="p"><span>عند الاستلام<small>كاش أو بطاقة</small></span></label>
+        </div>
+        <div class="field"><label>ملاحظة للقعدة</label><textarea rows="3" placeholder="مثلاً: عشرين نفر، والقهوة خفيفة"></textarea></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-saffron" type="submit">أكّد الطلب</button>
+          <button class="btn btn-ghost" type="button" id="back1">ارجع للقعدة</button>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:14px">نموذج عرض: ما ينرسل أي شي.</p>
+      </form>
+      <div class="aside">
+        <div class="box">
+          <h3 style="margin-bottom:10px">قعدتك</h3>
+          <div class="mini-lines" id="mini"></div>
+          <div class="sum-row total"><span>الإجمالي</span><span id="tot2"></span></div>
+        </div>
+        <div class="gcard"><img class="s" src="assets/img/seal-ink-coffee.png" alt=""><span class="voice">حيّاك.. وبيّاك</span><div class="nm" id="gname2"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="view wrap" id="v3">
+    <div class="done">
+      <div class="tinbox"><div id="doneTin"></div></div>
+      <div class="eyebrow" style="justify-content:center">تم</div>
+      <h1>وصلنا طلبك.. <span class="hl">حيّاك.</span></h1>
+      <p style="font-size:19px">طلبك في الطريق.. الضيافة توصلك لين الباب. الدلّة على النار، والصينية بتترتّب.</p>
+      <div class="ord" id="ord"></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="index.html">ارجع للرئيسية</a><a class="btn btn-ghost" href="shop.html">زيد على القعدة</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const FREE = 10, SHIP = 1;
+  function thumb(p) { return p.img || p.thumb; }
+  function render() {
+    const ls = Cart.lines();
+    $("#filled").style.display = ls.length ? "" : "none";
+    $("#empty").style.display = ls.length ? "none" : "block";
+    if (!ls.length) {
+      if (!$("#suggest").children.length) { $("#suggest").innerHTML = ["jood", "tin-round", "coffee", "mitay"].map(byId).map(renderCard).join(""); initTins($("#suggest")); initReveal($("#suggest")); initTilt($("#suggest")); }
+      return;
+    }
+    $("#lines").innerHTML = ls.map(({ p, q }) => `
+      <div class="ln" data-id="${p.id}">
+        <a class="th" href="product.html?p=${p.link || p.id}"><img src="${thumb(p)}" alt=""></a>
+        <div><h3>${p.name}</h3><div class="sub">${p.short} · ${p.kind} · ${fmtTxt(p.price)} (مقترح)</div><span class="voice">«${p.line}»</span></div>
+        <div class="end">
+          <div class="lt">${fmt(p.price * q)}</div>
+          <div class="qty"><button data-q="-1">−</button><span>${q}</span><button data-q="1">+</button></div>
+          <button class="rm">شيل من القعدة</button>
+        </div>
+      </div>`).join("");
+    totals();
+  }
+  function totals() {
+    const s = Cart.total(), ship = s >= FREE ? 0 : SHIP;
+    $("#sub").innerHTML = fmt(s);
+    $("#ship").innerHTML = ship ? fmt(ship) : "مجاني";
+    $("#tot").innerHTML = fmt(s + ship); $("#tot2").innerHTML = fmt(s + ship);
+    const left = FREE - s;
+    $("#free").innerHTML = (left > 0 ? `باقي ${fmtTxt(left)} وتوصيلك مجاني` : `التوصيل علينا.. حيّاك`) +
+      `<div class="track"><i style="width:${Math.min(100, s / FREE * 100)}%"></i></div>`;
+  }
+  $("#lines").addEventListener("click", e => {
+    const ln = e.target.closest(".ln"); if (!ln) return;
+    const id = ln.dataset.id, cur = Cart.get()[id] || 0;
+    const qb = e.target.closest("[data-q]");
+    if (qb) { const n = cur + +qb.dataset.q; if (n <= 0) { out(ln); Cart.set(id, 0); } else Cart.set(id, n); return; }
+    if (e.target.closest(".rm")) { out(ln); Cart.set(id, 0); }
+  });
+  function out(ln) { ln.classList.add("out"); setTimeout(render, 450); }
+  document.addEventListener("cart:change", () => { if ($("#v1").classList.contains("on") && !$(".ln.out")) render(); });
+
+  /* guest card */
+  const gi = $("#guest");
+  gi.value = ss.get("guest") || "";
+  const gUpd = () => { const v = gi.value.trim() || "يا ضيفنا"; $("#gname").textContent = v; $("#gname2").textContent = v; $("#gname").classList.remove("pop"); void $("#gname").offsetWidth; $("#gname").classList.add("pop"); ss.set("guest", gi.value); };
+  gi.oninput = gUpd; gUpd();
+
+  /* steps */
+  function step(n) {
+    $$(".view").forEach((v, i) => v.classList.toggle("on", i === n - 1));
+    $$("#stepper .s").forEach(s => { const k = +s.dataset.s; s.classList.toggle("on", k === n); s.classList.toggle("done", k < n); });
+    $$("#stepper .bar").forEach((b, i) => b.classList.toggle("done", i < n - 1));
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#toStep2").onclick = () => {
+    $("#mini").innerHTML = Cart.lines().map(({ p, q }) => `<div class="ml"><span><img src="${thumb(p)}" alt="">${p.name} × ${q}</span><span>${fmt(p.price * q)}</span></div>`).join("");
+    step(2);
+  };
+  $("#back1").onclick = () => step(1);
+  $("#form").onsubmit = e => {
+    e.preventDefault();
+    $("#ord").textContent = "رقم الطلب: MDF-" + Math.floor(1000 + Math.random() * 9000);
+    step(3); Cart.clear();
+    const t = buildRoundTin($("#doneTin"), { h: 170, auto: .6 });
+    setTimeout(() => $("#doneTin").classList.add("explode"), 900);
+    setTimeout(() => $("#doneTin").classList.remove("explode"), 2600);
+    confetti();
+  };
+  function confetti() {
+    const c = document.createElement("div"); c.className = "confetti"; document.body.appendChild(c);
+    let h = "";
+    for (let i = 0; i < 70; i++) {
+      const cls = ["", "c", "k"][i % 3];
+      const st = `left:${Math.random() * 100}%;animation-duration:${2.5 + Math.random() * 3}s;animation-delay:${Math.random() * 1.2}s;scale:${.6 + Math.random()}`;
+      h += i % 9 === 0 ? `<img src="assets/img/icons/dates-coffee.png" style="${st}" alt="">` : `<i class="${cls}" style="${st}"></i>`;
+    }
+    c.innerHTML = h; setTimeout(() => c.remove(), 7000);
+  }
+  render();
+</script>
+</body>
+</html>

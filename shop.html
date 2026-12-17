@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر | مِضياف</title>
+<link rel="icon" href="assets/img/seal-full.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .shop-hero { padding: 70px 0 120px; position: relative; overflow: hidden; }
+  .shop-hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 30px; position: relative; z-index: 2; }
+  .shop-hero h1 { margin-bottom: 10px; }
+  .shop-hero p { font-size: 19px; max-width: 520px; }
+  .shop-hero .row3d { display: flex; align-items: end; justify-content: center; gap: 10px; height: 300px; }
+  .shop-hero .row3d img { height: 210px; filter: drop-shadow(0 16px 14px rgba(42,23,14,.3)); animation: riseIn .9s var(--spring) both; }
+  .shop-hero .row3d img:nth-child(2) { animation-delay: .12s; height: 230px; }
+  .shop-hero .row3d img:nth-child(3) { animation-delay: .24s; height: 230px; }
+  .shop-hero .row3d img:nth-child(4) { animation-delay: .36s; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .shop-hero .frond-deco { width: 520px; opacity: .2; right: -120px; bottom: -120px; --rot: -20deg; --origin: 100% 100%; }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 60px; }
+  .toolbar { position: sticky; top: var(--header); z-index: 20; background: rgba(251,247,240,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .toolbar .wrap { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 6px; background: var(--cream); padding: 5px; border-radius: 16px; border: 2px solid var(--coffee); position: relative; }
+  .tabs button { position: relative; z-index: 1; padding: 8px 18px; border-radius: 11px; font-weight: 800; color: var(--coffee); transition: color .3s; }
+  .tabs button.on { color: var(--cream); }
+  .tabs .pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; border-radius: 11px; background: var(--coffee); transition: all .45s var(--spring); }
+  .tools-r { display: flex; gap: 10px; align-items: center; }
+  .search { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 14px; padding: 0 12px; background: var(--paper); }
+  .search input { border: 0; outline: 0; background: none; padding: 10px 0; width: 180px; }
+  .sort { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--paper); font-weight: 700; color: var(--coffee); }
+  .count { font-weight: 800; color: var(--oak); }
+  .grid-products .card { transition: transform .25s var(--ease), box-shadow .25s, opacity .4s; }
+  .grid-products .card.hide { display: none; }
+  .empty { text-align: center; padding: 60px 0; display: none; }
+  .empty img { width: 90px; margin: 0 auto 10px; }
+  .promo { margin-top: 70px; border-radius: 30px; border: 2px solid var(--coffee); box-shadow: 0 10px 0 var(--coffee); padding: 40px 50px; display: grid; grid-template-columns: auto 1fr auto; gap: 34px; align-items: center; overflow: hidden; position: relative; }
+  .promo h3 { font-size: 30px; }
+  .promo .voice { font-size: 28px; color: var(--saffron); }
+  @media (max-width: 960px) { .shop-hero .wrap, .promo { grid-template-columns: 1fr; } .search input { width: 110px; } }
+</style>
+</head>
+<body data-page="shop">
+<main>
+  <section class="shop-hero ground-saffron">
+    <img class="frond-deco" src="assets/img/frond-coffee-1.png" alt="">
+    <div class="wrap">
+      <div data-reveal>
+        <div class="eyebrow" style="color:var(--coffee)">المتجر</div>
+        <h1>القعدة <span class="hl">جاهزة</span></h1>
+        <p>أكياس ورقية (كرافت) تتسكّر بعد الفتح وفيها نافذة شفافة، وعلب معدن تبقى في البيت. اختار اللي ناقص قعدتك.. أو خذها في بكج، وتوصلك لين الباب.</p>
+      </div>
+      <div class="row3d" data-reveal="zoom">
+        <img src="assets/img/pouch/coffee.webp" alt=""><img src="assets/img/pouch/tea.webp" alt="">
+        <img src="assets/img/pouch/mitay.webp" alt=""><img src="assets/img/pouch/nuts.webp" alt="">
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,-10 720,30 C960,70 1200,-10 1440,30 L1440,60 L0,60 Z" fill="#FBF7F0"/></svg>
+  </section>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="tabs" id="tabs">
+        <span class="pill"></span>
+        <button data-c="all" class="on">الكل</button>
+        <button data-c="tin">العلب</button>
+        <button data-c="pouch">الأكياس</button>
+        <button data-c="bundle">البكجات</button>
+      </div>
+      <div class="tools-r">
+        <span class="count" id="count"></span>
+        <label class="search">⌕<input id="q" placeholder="دوّر في القعدة…"></label>
+        <select class="sort" id="sort">
+          <option value="order">بترتيب القعدة</option>
+          <option value="low">السعر: الأقل</option>
+          <option value="high">السعر: الأعلى</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:50px">
+    <div class="wrap">
+      <div class="grid-products" id="grid"></div>
+      <div class="empty" id="empty">
+        <img src="assets/img/icons/door-coffee.png" alt="">
+        <h3>ما لقينا شي بهالاسم</h3>
+        <p class="muted">جرّب «قهوة» أو «تمر».</p>
+      </div>
+
+      <div class="promo ground-coffee on-dark" data-reveal>
+        <img src="assets/img/seal-ink-cream.png" alt="" style="width:120px;animation:spinSlow 24s linear infinite">
+        <div>
+          <h3>سوّ بكجك بنفسك</h3>
+          <div class="voice">أربعة أصناف أو ستة.. بسعر خاص</div>
+        </div>
+        <a class="btn btn-saffron" href="product.html?p=jood">جرّب رباعية الجود</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const grid = $("#grid");
+  grid.innerHTML = PRODUCTS.map(renderCard).join("");
+  const cards = $$(".card", grid).map((el, i) => ({ el, p: PRODUCTS[i], i }));
+  let cat = new URLSearchParams(location.search).get("c") || "all";
+
+  function movePill() {
+    const on = $("#tabs .on"), pill = $("#tabs .pill");
+    pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px";
+  }
+  function apply() {
+    const q = $("#q").value.trim(), sort = $("#sort").value;
+    let shown = 0;
+    const list = [...cards].sort((a, b) => sort === "low" ? a.p.price - b.p.price : sort === "high" ? b.p.price - a.p.price : a.i - b.i);
+    list.forEach((c, k) => {
+      grid.appendChild(c.el);
+      const ok = (cat === "all" || c.p.cat === cat) && (!q || (c.p.name + c.p.short + c.p.line + c.p.desc).includes(q));
+      c.el.classList.toggle("hide", !ok);
+      if (ok) { shown++; c.el.animate([{ opacity: 0, transform: "translateY(30px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: shown * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); }
+    });
+    $("#count").textContent = shown.toLocaleString("ar-EG") + " صنف";
+    $("#empty").style.display = shown ? "none" : "block";
+  }
+  $("#tabs").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#tabs button").forEach(x => x.classList.toggle("on", x === b)); cat = b.dataset.c; movePill(); apply();
+  };
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.c === cat));
+  $("#q").oninput = apply; $("#sort").onchange = apply;
+  addEventListener("load", movePill); addEventListener("resize", movePill); setTimeout(movePill, 300);
+  apply();
+</script>
+</body>
+</html>
